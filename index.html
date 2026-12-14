@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aviation Calculators</title>
+  <meta name="theme-color" content="#09162c">
+  <meta name="description" content="Единая главная страница авиационных калькуляторов.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <style>
+    :root{
+      --bg:#081326;
+      --bg2:#0c1d37;
+      --panel:#172a42;
+      --panel2:#1d3553;
+      --line:#456182;
+      --text:#edf3fb;
+      --muted:#b6c6dc;
+      --blue:#72aef3;
+      --blue2:#59c2ff;
+      --ok:#8bd6af;
+      --soon:#ffcd74;
+      --draft:#ff9a9a;
+      --shadow:0 14px 36px rgba(0,0,0,.28);
+      color-scheme: dark;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg) 0%, #0b1931 45%, var(--bg2) 100%);
+      color:var(--text);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:22px 16px 38px}
+    .hero{
+      background:linear-gradient(180deg, rgba(26,44,67,.96), rgba(20,35,54,.98));
+      border:1px solid #2f4b70;
+      border-radius:30px;
+      padding:24px 20px;
+      box-shadow:var(--shadow);
+    }
+    .eyebrow{font-size:15px;color:var(--muted);margin:0 0 6px;letter-spacing:.2px}
+    h1{font-size:44px;line-height:1;margin:0 0 10px;font-weight:800;letter-spacing:-1px}
+    .sub{font-size:17px;line-height:1.5;color:var(--muted);max-width:760px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+    .card{
+      background:linear-gradient(180deg,var(--panel) 0%, var(--panel2) 100%);
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      min-width:0;
+    }
+    .section{
+      margin-top:24px;
+      display:grid;
+      gap:16px;
+    }
+    .section-title{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin:6px 2px 0;
+    }
+    .section-title h2{margin:0;font-size:28px;letter-spacing:-.4px}
+    .section-title .meta{font-size:14px;color:var(--muted)}
+    .calc-title{margin:2px 0 8px;font-size:24px;line-height:1.1;font-weight:800}
+    .aircraft{font-size:15px;color:#9ec7ff;margin:0 0 8px;font-weight:700;letter-spacing:.2px}
+    .desc{font-size:15px;line-height:1.5;color:var(--muted);min-height:66px}
+    .status{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px;border:1px solid transparent}
+    .status.live{background:rgba(89,194,255,.12);color:#bfe6ff;border-color:rgba(89,194,255,.36)}
+    .status.planned{background:rgba(255,205,116,.12);color:#ffe5a4;border-color:rgba(255,205,116,.32)}
+    .status.draft{background:rgba(255,154,154,.12);color:#ffc0c0;border-color:rgba(255,154,154,.28)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:16px;padding:12px 16px;font-weight:800;font-size:15px;min-height:46px}
+    .btn.primary{background:linear-gradient(180deg,#6baaf0,#5a9ded);color:#081425}
+    .btn.secondary{border:1px solid #5a7699;background:rgba(6,22,44,.46);color:#dbe8fa}
+    .btn.disabled{opacity:.55;pointer-events:none}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{padding:6px 10px;border:1px solid #5b7697;border-radius:999px;font-size:12px;color:#d2def0}
+    details{margin-top:22px}
+    summary{cursor:pointer;color:#98ccff;font-weight:700}
+    .note{font-size:14px;line-height:1.55;color:var(--muted);margin-top:12px}
+    footer{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+    @media (max-width:760px){
+      h1{font-size:36px}
+      .grid{grid-template-columns:1fr}
+      .section-title{display:block}
+      .section-title .meta{margin-top:4px}
+      .hero{padding:20px 16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Коллекция автономных калькуляторов</p>
+      <h1>Aviation Calculators</h1>
+      <div class="sub">Единая главная страница для авиационных калькуляторов. Здесь можно открывать уже опубликованные приложения и по мере готовности добавлять новые. Страница адаптирована для iPhone и подходит для размещения на GitHub Pages.</div>
+      <details>
+        <summary>Как добавлять новые калькуляторы</summary>
+        <div class="note">
+          В файле <span class="mono">index.html</span> в блоке <span class="mono">const calculators = [...]</span> достаточно добавить новую строку с названием, типом самолёта, статусом и ссылкой. После замены файла и обновления репозитория новая карточка появится автоматически.<br><br>
+          Статусы:<br>
+          <span class="mono">live</span> — опубликован и доступен по ссылке.<br>
+          <span class="mono">planned</span> — ещё не загружен, карточка видна как заготовка.<br>
+          <span class="mono">draft</span> — в разработке или на проверке.
+        </div>
+      </details>
+    </section>
+
+    <div id="content"></div>
+
+    <footer>
+      Разработчик: Журавлёв Д.Ю.<br>
+      Главная страница версии 1.0 · GitHub Pages · Offline ready
+    </footer>
+  </div>
+
+  <script>
+    const calculators = [
+      {
+        aircraft: 'Challenger 850 / CL-600-2B19',
+        title: 'Holding Time Calculator',
+        description: 'Калькулятор времени ожидания и расчёта топлива для ухода на запасной аэродром из зоны ожидания.',
+        status: 'live',
+        url: 'https://zhuravlevpilot-tech.github.io/holding-time-calculator/',
+        tags: ['Опубликован','Offline','CL-600']
+      },
+      {
+        aircraft: 'HS-125-800XP',
+        title: 'Fuel Calculator',
+        description: 'Калькулятор рейсового топлива и времени полёта для Hawker / HS-125-800XP.',
+        status: 'live',
+        url: 'https://zhuravlevpilot-tech.github.io/hs125-fuel-calculator/',
+        tags: ['Опубликован','Offline','Fuel']
+      },
+      {
+        aircraft: 'Challenger 850 / CL-600-2B16',
+        title: 'Fuel Calculator',
+        description: 'Главный топливный калькулятор для Challenger 850. Карточка уже подготовлена для будущей публикации.',
+        status: 'planned',
+        url: '',
+        tags: ['Скоро','Fuel','CL-600']
+      },
+      {
+        aircraft: 'HS-125-800XP',
+        title: 'Holding Time Calculator',
+        description: 'Будущий калькулятор времени ожидания и ухода на запасной для Hawker 800XP.',
+        status: 'planned',
+        url: '',
+        tags: ['Скоро','Holding']
+      },
+      {
+        aircraft: 'Gulfstream G450',
+        title: 'Holding Time Calculator',
+        description: 'Карточка для калькулятора времени ожидания G450. Можно активировать после загрузки файлов.',
+        status: 'planned',
+        url: '',
+        tags: ['Скоро','G450']
+      },
+      {
+        aircraft: 'Новый калькулятор',
+        title: 'Свободное место для будущего проекта',
+        description: 'Резервная карточка. Её можно быстро переименовать и привязать к новой ссылке без переделки всей страницы.',
+        status: 'draft',
+        url: '',
+        tags: ['Резерв','Template']
+      }
+    ];
+
+    const labels = {
+      live: ['Опубликован', 'live'],
+      planned: ['Ещё не загружен', 'planned'],
+      draft: ['В разработке', 'draft']
+    };
+
+    const groups = {};
+    calculators.forEach(item => {
+      const key = item.aircraft;
+      if(!groups[key]) groups[key] = [];
+      groups[key].push(item);
+    });
+
+    const content = document.getElementById('content');
+    Object.entries(groups).forEach(([aircraft, items]) => {
+      const wrap = document.createElement('section');
+      wrap.className = 'section';
+      wrap.innerHTML = `<div class="section-title"><h2>${aircraft}</h2><div class="meta">${items.length} карточк(и)</div></div>`;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      items.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const [statusLabel, statusClass] = labels[item.status] || labels.draft;
+        const actions = item.url
+          ? `<a class="btn primary" href="${item.url}">Открыть калькулятор</a>`
+          : `<span class="btn primary disabled">Ссылка появится позже</span>`;
+        card.innerHTML = `
+          <div class="status ${statusClass}">${statusLabel}</div>
+          <div class="aircraft">${item.aircraft}</div>
+          <div class="calc-title">${item.title}</div>
+          <div class="desc">${item.description}</div>
+          <div class="chips">${item.tags.map(tag => `<span class="chip">${tag}</span>`).join('')}</div>
+          <div class="actions">
+            ${actions}
+            <a class="btn secondary" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Наверх</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      content.appendChild(wrap);
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
